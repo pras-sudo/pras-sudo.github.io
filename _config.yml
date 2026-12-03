@@ -1,0 +1,2 @@
+# Agar GitHub Pages ikut menayangkan folder .well-known (dibutuhkan aplikasi Android/APK)
+include: [".well-known"]

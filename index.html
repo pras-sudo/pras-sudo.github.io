@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     KASKU — Halaman utama (index.html)
+     Aplikasi catatan keuangan pribadi, terhubung ke Google Sheets.
+     ============================================================ -->
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#034694">
+  <meta name="description" content="Kasku — catat pemasukan dan pengeluaran, tersimpan ke Google Sheets.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kasku">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kasku</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <main id="view"></main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:24px">Aktifkan JavaScript untuk memakai Kasku.</p></noscript>
+  <script src="pdf.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
