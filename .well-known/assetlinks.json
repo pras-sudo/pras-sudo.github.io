@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.pras_sudo.kasku",
+        "sha256_cert_fingerprints": ["37:A3:56:10:3A:78:3D:38:F9:5F:A1:BE:A7:6A:28:D3:3F:B3:B6:39:DB:F5:1E:F2:6A:51:55:AA:1A:6D:78:25"]
+      }
+    }]
