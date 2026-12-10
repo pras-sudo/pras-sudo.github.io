@@ -160,7 +160,8 @@
 
   const S = {
     mode: LS.get('mode', ''),          // 'live' | 'demo' | ''
-    apiUrl: LS.get('apiUrl', ''),
+    apiUrl: (window.KASKU_CONFIG && window.KASKU_CONFIG.apiUrl) || '',
+    userId: LS.get('userId', ''),
     token: LS.get('token', ''),
     pinHash: LS.get('pinHash', ''),
     tx: LS.get('cache.tx', []),
@@ -1319,36 +1320,33 @@
       <h1>Kasku</h1>
       <p class="sub">Catat pemasukan & pengeluaran, langsung tersimpan ke Google Sheets-mu.</p>
       <form class="glass form-glass" id="loginForm" autocomplete="off">
-        <div class="field"><label for="aUrl">URL Web App</label>
-          <input id="aUrl" class="input-dark" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(S.apiUrl)}">
-          <div class="help">Didapat dari Apps Script → Deploy → Web app.</div></div>
+        <div class="field"><label for="aId">ID</label>
+          <input id="aId" class="input-dark" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30" placeholder="ID buatanmu" value="${esc(S.userId)}"></div>
         <div class="field"><label for="aPin">PIN (6 digit)</label>
           <input id="aPin" class="input-dark" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="current-password"></div>
         <div class="pin-msg" id="aMsg">${esc(msg || '')}</div>
         <button class="btn btn-accent btn-block" type="submit" id="aBtn">Masuk</button>
       </form>
-      <p class="center mt24"><button class="link-light" id="demoBtn" type="button">Coba dulu dengan data contoh</button></p>
     </div>`;
     document.body.append(d);
     $('#loginForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const url = $('#aUrl').value.trim();
+      const id = $('#aId').value.trim().toLowerCase();
       const pin = $('#aPin').value.trim();
       const msgEl = $('#aMsg');
-      if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec\/?$/.test(url)) {
-        msgEl.textContent = /\/dev$/.test(url) ? 'Gunakan URL yang berakhiran /exec, bukan /dev.' : 'URL belum benar. Harus diawali https://script.google.com/macros/s/ dan diakhiri /exec';
-        return;
-      }
+      if (!S.apiUrl) { msgEl.textContent = 'Alamat server belum diatur di config.js.'; return; }
+      if (!/^[a-z0-9._-]{3,30}$/.test(id)) { msgEl.textContent = 'ID belum benar (3–30 karakter: huruf, angka, titik, minus, garis bawah).'; return; }
       if (!/^\d{6}$/.test(pin)) { msgEl.textContent = 'PIN harus 6 digit angka.'; return; }
       msgEl.textContent = '';
       const btn = $('#aBtn');
       btnLoading(btn, true, 'Menghubungkan…');
-      S.apiUrl = url; S.mode = 'live'; S.token = '';
+      S.mode = 'live'; S.token = '';
       try {
-        const r = await api('login', { pin, device: deviceName() });
+        const r = await api('login', { id, pin, device: deviceName() });
         S.token = r.token;
+        S.userId = id;
         S.pinHash = await localHash(pin);
-        LS.set('apiUrl', S.apiUrl); LS.set('token', S.token); LS.set('mode', 'live'); LS.set('pinHash', S.pinHash);
+        LS.set('userId', id); LS.set('token', S.token); LS.set('mode', 'live'); LS.set('pinHash', S.pinHash);
         S.tx = []; S.outbox = [];
         applyData(r.data);
         d.remove();
@@ -1360,15 +1358,6 @@
         msgEl.textContent = err.message;
         if (err.code === 'BADPIN' || err.code === 'LOCKED') { $('#aPin').value = ''; }
       }
-    });
-    $('#demoBtn').addEventListener('click', async () => {
-      S.mode = 'demo'; LS.set('mode', 'demo');
-      if (!S.profile.name) { S.profile.name = 'Pengguna Demo'; LS.set('profile', S.profile); }
-      const r = await Demo.handle('bootstrap', {});
-      S.tx = []; S.outbox = [];
-      applyData(r.data);
-      d.remove();
-      showMain();
     });
   }
 
