@@ -4,12 +4,13 @@
    terbuka saat offline. Data keuangan TIDAK disimpan di sini.
    Setiap kali kamu memperbarui file aplikasi, naikkan angka VERSI.
    ============================================================ */
-const VERSI = 'kasku-v1';
+const VERSI = 'kasku-v2';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
+  './config.js',
   './pdf.js',
   './manifest.webmanifest',
   './icon-192.png',
